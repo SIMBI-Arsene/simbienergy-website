@@ -50,7 +50,7 @@ if(hero&&!RM&&matchMedia('(pointer:fine)').matches){hero.addEventListener('point
    {name:'Station name', area:'Sector, landmark', lat:-1.95, lng:30.09, open:true, info:'Open 24 hours', photos:['photos/name-1.jpg']}
    open:true shows "Open", open:false shows "Opening soon". */
 const stations=[];
-const px=(a,b)=>[40+(b-28.8617)*451.42,40+(-1.0472-a)*448.7],D='<path d="M1 -17H15L4 -1H-10Z" fill="#A3B18A"/><path d="M-1 2H13L2 18H-12Z" fill="#fff"/>',esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const px=(a,b)=>[40+(b-28.8617)*451.42,40+(-1.0472-a)*448.7],D='<path d="M1 -17H15L4 -1H-10Z" fill="#B9E34B"/><path d="M-1 2H13L2 18H-12Z" fill="#FFFFFF"/>',esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 let curArea='';
 function pickArea(n){$$('#sec path').forEach(p=>{const o=p.dataset.n===n;p.classList.toggle('on',o);if(o){curArea=n+', '+p.dataset.q;if($('pt'))$('pt').textContent=curArea;if($('m-area'))$('m-area').value=curArea}});if(!n){curArea='';if($('pt'))$('pt').textContent='Need a charger near you?'}if($('m-sec'))$('m-sec').value=n}
 function show(L,i){const s=L[i];$$('.pin').forEach((p,j)=>p.classList.toggle('on',j===i));$$('#ls button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
